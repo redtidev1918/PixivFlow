@@ -7,9 +7,9 @@
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Documentation](https://img.shields.io/badge/Docs-redtidev1918.github.io-6366f1?style=flat-square)](https://redtidev1918.github.io/PixivFlow/)
 
-PixivFlow 用来按条件收集 Pixiv 作品。你可以设一个主题，每天收集昨天最热的几篇中文小说。它会根据 Pixiv 标签找候选，检查正文语言，跳过已下载的作品。
+PixivFlow 按主题、日期和热度收集 Pixiv 作品。比如，每天找出昨天发布的几篇热门中文小说：按主题找候选，检查正文语言，跳过已下载的作品。
 
-可以先预览候选，再设定时任务。文件默认留在本地；如果接入 TelePost，作品会先进入审核队列，不会自动发到频道。
+可以先预览候选，再设定时任务。
 
 [先预览一次](#快速开始) · [每日中文小说配方](#每日收集中文小说) · [安装](#安装) · [WebUI](#webui) · [完整文档](https://redtidev1918.github.io/PixivFlow/)
 
@@ -56,7 +56,7 @@ pixivflow dirs
 | 去重与历史 | 下载记录保存在本地数据库，已经下载过的作品会跳过 |
 | 文件管理 | `pixivflow dirs` 查看保存目录，`pixivflow status` 查看下载统计 |
 | 标签发现 | `pixivflow topic resolve "<主题词>"` 用标签和作品元数据展开相关标签，不调用大语言模型 |
-| 外部投递 | 下载完成后通过 Webhook 或 HTTP Multipart 投递到自建服务或 [TelePost](https://github.com/redtidev1918/TelePost) |
+| 外部投递 | 下载完成后通过 Webhook 或 HTTP Multipart 投递到自建服务 |
 
 ## 批量下载
 
@@ -182,8 +182,6 @@ pixivflow scheduler
 pixivflow config validate
 pixivflow scheduler
 ```
-
-默认保存到本地。[自建服务投递](docs/GATEWAY.md)和 [TelePost 联合部署](https://github.com/redtidev1918/pixivflow-telepost-deploy)均为可选。
 
 ## 配置与文件位置
 
@@ -321,8 +319,6 @@ pixivflow web
 - [pixivflow-telepost-deploy](https://github.com/redtidev1918/pixivflow-telepost-deploy) —— 把两者组合部署的套件
 - [pixivflow-webui](https://github.com/redtidev1918/pixivflow-webui) —— 浏览器界面前端
 - [pixivflow-desktop](https://github.com/redtidev1918/pixivflow-desktop) —— 桌面客户端
-
-职责边界：PixivFlow 负责 Pixiv 认证、候选发现与下载；TelePost 负责 Telegram 侧的投稿与审核；部署套件负责把两者接起来。
 
 ## 致谢
 

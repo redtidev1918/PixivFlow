@@ -9,9 +9,9 @@ Language / 语言: [中文](README.md) · English
 
 PixivFlow collects Pixiv works by topic, date and popularity. For example, set a topic and collect a few of yesterday's most popular Chinese-language novels every day. It finds candidates using Pixiv tags, checks the language of the novel text, and skips works you've already downloaded.
 
-Preview the results before setting a schedule.
+Use the **CLI** to preview a topic, set a schedule, or run a job from a script. The **[WebUI](#webui)** lets you paste work links, manage download tasks, and browse your download history. Both come with the same install.
 
-[Preview a topic](#quick-start) · [Daily Chinese-language novels recipe](#collect-chinese-language-novels-daily) · [Install](#install) · [WebUI](#webui) · [Full documentation](https://redtidev1918.github.io/PixivFlow/)
+[Preview a topic](#quick-start) · [Daily Chinese-language novels recipe](#collect-chinese-language-novels-daily) · [Install](#install) · [Full documentation](https://redtidev1918.github.io/PixivFlow/)
 
 ## Install
 
@@ -32,7 +32,7 @@ pixivflow login
 pixivflow topic test "風景" --type illustration --date YESTERDAY --limit 3
 ```
 
-The preview does not download anything or enable a schedule. If already signed in, skip the first line. To download a work from its URL instead:
+`topic test` previews candidates without downloading them or setting a schedule. Skip the login command if already signed in. To download a work from its URL:
 
 ```bash
 pixivflow download --url "https://www.pixiv.net/artworks/123456789"
@@ -45,6 +45,18 @@ pixivflow dirs
 > **Protect your credentials.** `login` / `login-headless` / `refresh` never print the access token or refresh token to the terminal (JSON output is credential-free too); credentials are written only to the selected config file — treat that file like a password. Still review terminal output, logs and screenshots for sensitive data before sharing them.
 
 Server login and importing an existing token are covered in the [login guide](docs/en/LOGIN.md); the supported URL formats are listed in the [usage guide](docs/en/USAGE.md).
+
+## WebUI
+
+After signing in to Pixiv, run:
+
+```bash
+pixivflow web
+```
+
+It serves `http://localhost:3000` by default and includes the frontend files, so nothing else needs to be installed. The interface shows download records and schedule status, manages download tasks, and can download a pasted URL directly. Keep the command running while you use it and press `Ctrl+C` to stop.
+
+See the [WebUI guide](docs/en/WEBUI.md) for pages, access credentials and settings for reaching it from another machine. The frontend source lives in the [pixivflow-webui](https://github.com/redtidev1918/pixivflow-webui) repository.
 
 ## What it does
 
@@ -139,7 +151,7 @@ pixivflow config validate
 pixivflow scheduler
 ```
 
-To run several times a day, or to give different targets different times, use the `schedules` array to configure independent schedules. When `schedules` is present, the legacy `scheduler.cron` is ignored. See the [configuration reference](docs/CONFIG.md) for the fields.
+To run several times a day, or to give different targets different times, use the `schedules` array to configure independent schedules. When `schedules` is present, the legacy `scheduler.cron` is ignored. See the [configuration reference](docs/en/CONFIG.md) for the fields.
 
 </details>
 
@@ -147,7 +159,7 @@ The scheduler only runs while this command is running. Downloads do not happen w
 
 ### Collect Chinese-language novels daily
 
-Merge the entries below into your existing `targets` and `schedules`, keeping your login, storage and other settings. Replace `風景` with your topic. This example runs at 10:00 Beijing time, checks up to 20 candidates published yesterday, and collects up to three. If fewer qualify, it collects fewer rather than filling the list with other languages.
+Merge the entries below into your existing `targets` and `schedules`, keeping your login, storage and other settings. If you only use `scheduler.cron` today, move that job into `schedules` first or it will stop running. Replace `風景` with your topic. This example runs at 10:00 Beijing time, checks up to 20 candidates published yesterday, and collects up to three. If fewer qualify, it collects fewer rather than filling the list with other languages.
 
 ```json
 {
@@ -195,18 +207,6 @@ pixivflow status    # download statistics and recent records
 - With `cache` mode plus a delivery target, local files can be removed once the receiving service confirms them; files that fail to deliver are kept.
 
 See the [configuration reference](docs/en/CONFIG.md) for storage layout and cleanup policy.
-
-## WebUI
-
-PixivFlow ships an optional browser interface from the same npm package:
-
-```bash
-pixivflow web
-```
-
-It serves `http://localhost:3000` by default and includes the frontend files, so nothing else needs to be installed. The interface shows download records and schedule status, manages download tasks, and can download a pasted URL directly. Keep the command running while you use it and press `Ctrl+C` to stop.
-
-See the [WebUI guide](docs/en/WEBUI.md) for pages, access credentials and settings for reaching it from another machine. The frontend source lives in the [pixivflow-webui](https://github.com/redtidev1918/pixivflow-webui) repository.
 
 ## Other installation methods
 
@@ -256,7 +256,7 @@ Run `pixivflow dirs`. It prints the real paths of the configuration file and dow
 <details>
 <summary>Why is the scheduled download not running?</summary>
 
-Check that the `pixivflow scheduler` process is still running, that `scheduler.enabled` is `true`, and that the cron expression and timezone are correct. Downloads do not happen while the machine is off or asleep; use a server or Docker for 24/7 operation.
+Check that `pixivflow scheduler` is running and that the relevant schedule is enabled and has the correct cron expression and timezone. Check the entry in `schedules`, or `scheduler` for the legacy single-job setup. Downloads do not happen while the machine is off or asleep; use a server or Docker for 24/7 operation.
 
 </details>
 

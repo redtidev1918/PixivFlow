@@ -9,9 +9,9 @@
 
 PixivFlow 按主题、日期和热度收集 Pixiv 作品。比如，每天找出昨天发布的几篇热门中文小说：按主题找候选，检查正文语言，跳过已下载的作品。
 
-可以先预览候选，再设定时任务。
+想预览主题、设定时任务或接脚本，用 **CLI**；想粘贴链接下载、管理任务或翻下载记录，打开 **[WebUI](#webui)**。两种入口都随同一个 npm 包安装。
 
-[先预览一次](#快速开始) · [每日中文小说配方](#每日收集中文小说) · [安装](#安装) · [WebUI](#webui) · [完整文档](https://redtidev1918.github.io/PixivFlow/)
+[先预览一次](#快速开始) · [每日中文小说配方](#每日收集中文小说) · [安装](#安装) · [完整文档](https://redtidev1918.github.io/PixivFlow/)
 
 ## 安装
 
@@ -32,7 +32,7 @@ pixivflow login
 pixivflow topic test "風景" --type illustration --date YESTERDAY --limit 3
 ```
 
-这条命令只预览，不下载，也不启用定时。如果已经登录，可跳过第一行。只想下载手上的作品链接：
+`topic test` 只预览，不下载，也不启用定时。已经登录的话，跳过第一行。想直接下载手上的作品链接：
 
 ```bash
 pixivflow download --url "https://www.pixiv.net/artworks/123456789"
@@ -45,6 +45,18 @@ pixivflow dirs
 > **注意凭据保护。** `login` / `login-headless` / `refresh` 不会在终端打印访问令牌或刷新令牌（`--json` 输出同样不含凭据），凭据只写入所选配置文件——请像保护密码一样保护该配置文件。分享终端输出、日志或截图前仍建议先检查是否含敏感信息。
 
 服务器登录和使用已有令牌的方式见 [登录指南](docs/LOGIN.md)，`--url` 支持的链接格式见 [使用指南](docs/USAGE.md)。
+
+## WebUI
+
+登录 Pixiv 后，运行：
+
+```bash
+pixivflow web
+```
+
+默认地址是 `http://localhost:3000`，包含前端文件，不需要单独安装。界面可以查看下载记录和调度状态、管理下载任务、直接粘贴 URL 下载。使用期间保持命令运行，按 `Ctrl+C` 停止。
+
+界面功能、访问凭据与对外访问的安全设置见 [WebUI 使用指南](docs/WEBUI.md)。前端源码在 [pixivflow-webui](https://github.com/redtidev1918/pixivflow-webui) 仓库。
 
 ## 核心功能
 
@@ -147,7 +159,7 @@ pixivflow scheduler
 
 ### 每日收集中文小说
 
-把下面的目标和计划合并到现有配置的 `targets` 与 `schedules`，保留登录、存储及其他配置。把 `風景` 换成你关注的主题。本例每天北京时间 10:00 检查昨天发布的作品，最多收集 3 篇，最多检查 20 个候选；符合要求的不足 3 篇时就少收，不用其他语言凑数。
+把下面的目标和计划合并到现有配置的 `targets` 与 `schedules`，保留登录、存储及其他配置。若原来只用 `scheduler.cron`，先把旧任务也迁入 `schedules`，否则旧计划不会继续运行。把 `風景` 换成你关注的主题。本例每天北京时间 10:00 检查昨天发布的作品，最多收集 3 篇，最多检查 20 个候选；符合要求的不足 3 篇时就少收，不用其他语言凑数。
 
 ```json
 {
@@ -195,18 +207,6 @@ pixivflow status    # 下载统计与最近记录
 - 配置成 `cache` 模式并接入投递目标时，接收服务确认成功后可以自动清理本地文件，投递失败的文件会保留。
 
 保存位置、整理方式和清理策略见 [配置参考](docs/CONFIG.md)。
-
-## WebUI
-
-PixivFlow 自带可选的浏览器界面，由同一个 npm 包提供：
-
-```bash
-pixivflow web
-```
-
-默认地址是 `http://localhost:3000`，包含前端文件，不需要单独安装。界面可以查看下载记录和调度状态、管理下载任务、直接粘贴 URL 下载。使用期间保持命令运行，按 `Ctrl+C` 停止。
-
-界面功能、访问凭据与对外访问的安全设置见 [WebUI 使用指南](docs/WEBUI.md)。前端源码在 [pixivflow-webui](https://github.com/redtidev1918/pixivflow-webui) 仓库。
 
 ## 其他安装方式
 
@@ -256,7 +256,7 @@ pixivflow web
 <details>
 <summary>定时任务为什么没有运行？</summary>
 
-确认 `pixivflow scheduler` 进程仍在运行、配置中 `scheduler.enabled` 为 `true`，并检查 cron 表达式和时区。电脑关机或休眠期间不会执行下载；想 24 小时运行请使用服务器或 Docker。
+确认 `pixivflow scheduler` 仍在运行，并检查对应计划的 `enabled`、cron 表达式和时区。多计划检查 `schedules` 中的对应条目，旧式单计划检查 `scheduler`。电脑关机或休眠期间不会执行下载；想 24 小时运行请使用服务器或 Docker。
 
 </details>
 

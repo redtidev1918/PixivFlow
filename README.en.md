@@ -9,7 +9,7 @@ Language / 语言: [中文](README.md) · English
 
 PixivFlow collects Pixiv works by topic, date and popularity. For example, set a topic and collect a few of yesterday's most popular Chinese-language novels every day. It finds candidates using Pixiv tags, checks the language of the novel text, and skips works you've already downloaded.
 
-Preview the results before setting a schedule. Files stay local by default. With TelePost, submissions wait for review before they appear in a Telegram channel.
+Preview the results before setting a schedule.
 
 [Preview a topic](#quick-start) · [Daily Chinese-language novels recipe](#collect-chinese-language-novels-daily) · [Install](#install) · [WebUI](#webui) · [Full documentation](https://redtidev1918.github.io/PixivFlow/)
 
@@ -56,7 +56,7 @@ Server login and importing an existing token are covered in the [login guide](do
 | Deduplication and history | Download records live in a local database, so works you already have are skipped |
 | File management | `pixivflow dirs` shows where files are saved, `pixivflow status` shows download statistics |
 | Tag discovery | `pixivflow topic resolve "<topic>"` expands a topic into related Pixiv tags from tag and work metadata; no language model is involved |
-| External delivery | After a download, deliver results to your own service or [TelePost](https://github.com/redtidev1918/TelePost) over webhook or HTTP multipart |
+| External delivery | After a download, deliver results to your own service over webhook or HTTP multipart |
 
 ## Batch downloads
 
@@ -182,8 +182,6 @@ Merge the entries below into your existing `targets` and `schedules`, keeping yo
 pixivflow config validate
 pixivflow scheduler
 ```
-
-Works stay local by default. [Webhook delivery](docs/en/GATEWAY.md) and [deployment with TelePost](https://github.com/redtidev1918/pixivflow-telepost-deploy) are optional.
 
 ## Configuration and file locations
 
@@ -321,8 +319,6 @@ Still stuck? Open an [issue](https://github.com/redtidev1918/PixivFlow/issues) w
 - [pixivflow-telepost-deploy](https://github.com/redtidev1918/pixivflow-telepost-deploy) — deployment bundle that wires the two together
 - [pixivflow-webui](https://github.com/redtidev1918/pixivflow-webui) — browser interface frontend
 - [pixivflow-desktop](https://github.com/redtidev1918/pixivflow-desktop) — desktop client
-
-Division of responsibility: PixivFlow handles Pixiv authentication, candidate discovery and downloading; TelePost handles submission and review on the Telegram side; the deployment bundle connects them.
 
 ## Acknowledgements
 

@@ -7,9 +7,9 @@ Language / 语言: [中文](README.md) · English
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Documentation](https://img.shields.io/badge/Docs-redtidev1918.github.io-6366f1?style=flat-square)](https://redtidev1918.github.io/PixivFlow/)
 
-PixivFlow collects Pixiv works by topic, date and popularity. For example, set a topic and collect a few of yesterday's most popular Chinese-language novels every day. It finds candidates using Pixiv tags, checks the language of the novel text, and skips works you've already downloaded.
+PixivFlow downloads illustrations and novels from Pixiv. You can set up a recurring search by topic, date, and popularity. For example, collect a few popular Chinese-language novels posted yesterday and skip ones you've already downloaded.
 
-Use the **CLI** to preview a topic, set a schedule, or run a job from a script. The **[WebUI](#webui)** lets you paste work links, manage download tasks, and browse your download history. Both come with the same install.
+Use the command line for batch downloads and scheduled jobs. Run `pixivflow web` to paste links, manage downloads, and view your history in a browser.
 
 [Preview a topic](#quick-start) · [Daily Chinese-language novels recipe](#collect-chinese-language-novels-daily) · [Install](#install) · [Full documentation](https://redtidev1918.github.io/PixivFlow/)
 

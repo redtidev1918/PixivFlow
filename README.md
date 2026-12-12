@@ -7,9 +7,9 @@
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Documentation](https://img.shields.io/badge/Docs-redtidev1918.github.io-6366f1?style=flat-square)](https://redtidev1918.github.io/PixivFlow/)
 
-PixivFlow 按主题、日期和热度收集 Pixiv 作品。比如，每天找出昨天发布的几篇热门中文小说：按主题找候选，检查正文语言，跳过已下载的作品。
+PixivFlow 是一个 Pixiv 下载工具，支持按主题、日期和热度定时收集插画和小说。比如，可以每天下载几篇前一天发布的热门中文小说，已经下过的会跳过。
 
-想预览主题、设定时任务或接脚本，用 **CLI**；想粘贴链接下载、管理任务或翻下载记录，打开 **[WebUI](#webui)**。两种入口都随同一个 npm 包安装。
+命令行适合批量下载和定时任务。运行 `pixivflow web` 可以在浏览器里粘贴链接、管理下载、查看记录。
 
 [先预览一次](#快速开始) · [每日中文小说配方](#每日收集中文小说) · [安装](#安装) · [完整文档](https://redtidev1918.github.io/PixivFlow/)
 

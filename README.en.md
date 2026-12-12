@@ -7,9 +7,11 @@ Language / 语言: [中文](README.md) · English
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Documentation](https://img.shields.io/badge/Docs-redtidev1918.github.io-6366f1?style=flat-square)](https://redtidev1918.github.io/PixivFlow/)
 
-PixivFlow is an open-source command-line downloader for Pixiv. It saves illustrations, manga, ugoira animations and novels, collects works in bulk by tag, ranking and other filters, and can run downloads on a schedule. Files are stored on your own computer or server.
+PixivFlow collects Pixiv works by topic, date and popularity. For example, set a topic and collect a few of yesterday's most popular Chinese-language novels every day. It finds candidates using Pixiv tags, checks the language of the novel text, and skips works you've already downloaded.
 
-[Install](#install) · [Quick start](#quick-start) · [What it does](#what-it-does) · [Batch downloads](#batch-downloads) · [Scheduled downloads](#scheduled-downloads) · [WebUI](#webui) · [Common questions](#common-questions) · [Full documentation](https://redtidev1918.github.io/PixivFlow/)
+Preview the results before setting a schedule. Files stay local by default. With TelePost, submissions wait for review before they appear in a Telegram channel.
+
+[Preview a topic](#quick-start) · [Daily Chinese-language novels recipe](#collect-chinese-language-novels-daily) · [Install](#install) · [WebUI](#webui) · [Full documentation](https://redtidev1918.github.io/PixivFlow/)
 
 ## Install
 
@@ -23,13 +25,20 @@ Run `pixivflow --help` afterwards to confirm the command is available.
 
 ## Quick start
 
+After installing, sign in and see which landscape illustrations were posted yesterday:
+
 ```bash
 pixivflow login
+pixivflow topic test "風景" --type illustration --date YESTERDAY --limit 3
+```
+
+The preview does not download anything or enable a schedule. If already signed in, skip the first line. To download a work from its URL instead:
+
+```bash
 pixivflow download --url "https://www.pixiv.net/artworks/123456789"
 pixivflow dirs
 ```
 
-- `login` opens a browser to sign in to Pixiv. Credentials are stored locally and reused by later commands.
 - `download --url "<work URL>"` downloads one work. Illustration, manga, ugoira, novel, novel-series and artist-profile URLs all work.
 - `dirs` prints the configuration file, database and download directories actually in use.
 
@@ -48,8 +57,6 @@ Server login and importing an existing token are covered in the [login guide](do
 | File management | `pixivflow dirs` shows where files are saved, `pixivflow status` shows download statistics |
 | Tag discovery | `pixivflow topic resolve "<topic>"` expands a topic into related Pixiv tags from tag and work metadata; no language model is involved |
 | External delivery | After a download, deliver results to your own service or [TelePost](https://github.com/redtidev1918/TelePost) over webhook or HTTP multipart |
-
-Day-to-day use is one path: sign in to Pixiv → pick a work or set collection rules → download → save locally. Long-running automated collection adds a filtering and delivery step.
 
 ## Batch downloads
 
@@ -137,6 +144,46 @@ To run several times a day, or to give different targets different times, use th
 </details>
 
 The scheduler only runs while this command is running. Downloads do not happen while the machine is off or asleep; by default the process catches up on one missed run after a restart. See the [configuration reference](docs/en/CONFIG.md) for the exact behaviour, and the [Docker guide](docs/en/DOCKER.md) to keep it running on a server.
+
+### Collect Chinese-language novels daily
+
+Merge the entries below into your existing `targets` and `schedules`, keeping your login, storage and other settings. Replace `風景` with your topic. This example runs at 10:00 Beijing time, checks up to 20 candidates published yesterday, and collects up to three. If fewer qualify, it collects fewer rather than filling the list with other languages.
+
+```json
+{
+  "targets": [
+    {
+      "id": "daily-zh-novels",
+      "type": "novel",
+      "mode": "topic",
+      "topic": "風景",
+      "date": "YESTERDAY",
+      "limit": 3,
+      "languageFilter": "chinese",
+      "languageCandidateLimit": 20,
+      "strictLanguageFilter": true
+    }
+  ],
+  "schedules": [
+    {
+      "id": "daily",
+      "enabled": true,
+      "cron": "0 10 * * *",
+      "timezone": "Asia/Shanghai",
+      "targetIds": [
+        "daily-zh-novels"
+      ]
+    }
+  ]
+}
+```
+
+```bash
+pixivflow config validate
+pixivflow scheduler
+```
+
+Works stay local by default. [Webhook delivery](docs/en/GATEWAY.md) and [deployment with TelePost](https://github.com/redtidev1918/pixivflow-telepost-deploy) are optional.
 
 ## Configuration and file locations
 

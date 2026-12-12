@@ -7,9 +7,11 @@
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Documentation](https://img.shields.io/badge/Docs-redtidev1918.github.io-6366f1?style=flat-square)](https://redtidev1918.github.io/PixivFlow/)
 
-PixivFlow 是一个开源的 Pixiv 命令行下载工具，支持插画、漫画、动图和小说下载，也支持按标签、排行榜等条件批量收集作品，以及定时自动执行。下载的文件保存在你自己的电脑或服务器上。
+PixivFlow 用来按条件收集 Pixiv 作品。你可以设一个主题，每天收集昨天最热的几篇中文小说。它会根据 Pixiv 标签找候选，检查正文语言，跳过已下载的作品。
 
-[安装](#安装) · [快速开始](#快速开始) · [核心功能](#核心功能) · [批量下载](#批量下载) · [定时下载](#定时下载) · [WebUI](#webui) · [常见问题](#常见问题) · [完整文档](https://redtidev1918.github.io/PixivFlow/)
+可以先预览候选，再设定时任务。文件默认留在本地；如果接入 TelePost，作品会先进入审核队列，不会自动发到频道。
+
+[先预览一次](#快速开始) · [每日中文小说配方](#每日收集中文小说) · [安装](#安装) · [WebUI](#webui) · [完整文档](https://redtidev1918.github.io/PixivFlow/)
 
 ## 安装
 
@@ -23,13 +25,20 @@ npm install -g pixivflow
 
 ## 快速开始
 
+安装后登录，看看昨天有哪些「風景」插画：
+
 ```bash
 pixivflow login
+pixivflow topic test "風景" --type illustration --date YESTERDAY --limit 3
+```
+
+这条命令只预览，不下载，也不启用定时。如果已经登录，可跳过第一行。只想下载手上的作品链接：
+
+```bash
 pixivflow download --url "https://www.pixiv.net/artworks/123456789"
 pixivflow dirs
 ```
 
-- `login`：打开浏览器登录 Pixiv。凭据保存在本地，之后的命令会自动使用。
 - `download --url "<作品链接>"`：下载单个作品。插画、漫画、动图、小说、小说系列和作者主页链接都可以。
 - `dirs`：显示实际使用的配置文件、数据库和下载目录。
 
@@ -48,8 +57,6 @@ pixivflow dirs
 | 文件管理 | `pixivflow dirs` 查看保存目录，`pixivflow status` 查看下载统计 |
 | 标签发现 | `pixivflow topic resolve "<主题词>"` 用标签和作品元数据展开相关标签，不调用大语言模型 |
 | 外部投递 | 下载完成后通过 Webhook 或 HTTP Multipart 投递到自建服务或 [TelePost](https://github.com/redtidev1918/TelePost) |
-
-日常使用只有一条链路：登录 Pixiv → 选择作品或设置收集条件 → 下载 → 保存到本地。需要长期自动收集时，会多出筛选和投递环节。
 
 ## 批量下载
 
@@ -137,6 +144,46 @@ pixivflow scheduler
 </details>
 
 定时任务需要这个命令持续运行。电脑关机或休眠期间不会执行下载；默认情况下，进程在开机或重启后会补跑一次错过的执行，具体行为见 [配置参考](docs/CONFIG.md)。需要在服务器上长期运行，参考 [Docker 部署指南](docs/DOCKER.md)。
+
+### 每日收集中文小说
+
+把下面的目标和计划合并到现有配置的 `targets` 与 `schedules`，保留登录、存储及其他配置。把 `風景` 换成你关注的主题。本例每天北京时间 10:00 检查昨天发布的作品，最多收集 3 篇，最多检查 20 个候选；符合要求的不足 3 篇时就少收，不用其他语言凑数。
+
+```json
+{
+  "targets": [
+    {
+      "id": "daily-zh-novels",
+      "type": "novel",
+      "mode": "topic",
+      "topic": "風景",
+      "date": "YESTERDAY",
+      "limit": 3,
+      "languageFilter": "chinese",
+      "languageCandidateLimit": 20,
+      "strictLanguageFilter": true
+    }
+  ],
+  "schedules": [
+    {
+      "id": "daily",
+      "enabled": true,
+      "cron": "0 10 * * *",
+      "timezone": "Asia/Shanghai",
+      "targetIds": [
+        "daily-zh-novels"
+      ]
+    }
+  ]
+}
+```
+
+```bash
+pixivflow config validate
+pixivflow scheduler
+```
+
+默认保存到本地。[自建服务投递](docs/GATEWAY.md)和 [TelePost 联合部署](https://github.com/redtidev1918/pixivflow-telepost-deploy)均为可选。
 
 ## 配置与文件位置
 

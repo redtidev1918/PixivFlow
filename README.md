@@ -316,7 +316,6 @@ pixivflow status    # 下载统计与最近记录
 ## 相关项目
 
 - [TelePost](https://github.com/redtidev1918/TelePost) —— Telegram 投稿、审核与发布
-- [pixivflow-telepost-deploy](https://github.com/redtidev1918/pixivflow-telepost-deploy) —— 把两者组合部署的套件
 - [pixivflow-webui](https://github.com/redtidev1918/pixivflow-webui) —— 浏览器界面前端
 - [pixivflow-desktop](https://github.com/redtidev1918/pixivflow-desktop) —— 桌面客户端
 

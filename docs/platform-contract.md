@@ -2,7 +2,7 @@
 
 > 状态: **DRAFT (Phase 0)** — 文档落盘先行，实施按阶段 PR 逐步推进。
 > 定位: PixivFlow 平台契约：定义**本仓**的稳定边界（API / 配置 / 数据 / 内容 / 依赖发布 / 桌面），并锚定与生态其余仓库的接口分工。
-> 分工: 本仓正文只覆盖 PixivFlow 自身边界；跨仓生态架构、部署/生产契约与版本基线的唯一权威在 `pixivflow-telepost-deploy`（见 §1），本文件不复述其内容，避免双源漂移。
+配置、接口和发布产物以本仓文档与实际版本为准；下游环境的拓扑和运行状态由各自维护者记录。
 
 ---
 
@@ -21,12 +21,6 @@
 ---
 
 ## 1. 生态现状基准（权威在 deploy 仓）
-
-生态内各仓库（TelePost / TelePress / pixivflow-webui / pixiv-token-getter / releasegraph / deploy 等）的技术栈、职责矩阵、生产版本钉与部署拓扑，统一以部署仓库为单一权威来源，本文件不复述：
-
-- 生态架构与各仓职责：`pixivflow-telepost-deploy/docs/architecture/ecosystem-platform.md`
-- 当前生产基线（版本 / commit 钉、拓扑验证状态）：`pixivflow-telepost-deploy/docs/operations/current-state.md`
-- 部署契约（部署清单、镜像钉法、一致性校验）：`pixivflow-telepost-deploy` 根 `CONTRACT.md`
 
 本仓自身事实（版本以 `package.json` 为权威，运行时经 `/api/version` 暴露）：
 
@@ -85,9 +79,8 @@
 - 消费方：Desktop Shell（探活/生命周期）、webui、外部监控；deploy 的 smoke/verify 脚本。
 - 兼容：全部 5 问 = 是/否改动/是/是/否（纯增补，无 DB/config 变更）。
 
-### 4.2 Deployment Contract（权威在 deploy 仓）
-- 权威：`pixivflow-telepost-deploy`（部署清单、预置矩阵、SI 不变量、镜像钉法与六位一致性校验）。
-- 本仓义务：发布产物（npm / 镜像 / tgz）可被 deploy 仓以不可变钉引用；运行时以 `PIXIVFLOW_REVISION` 字面量构建参暴露「版本 + commit」供一致性复核。钉法细节以 deploy 仓为准，此处不复述。
+### 4.2 发布产物与部署边界
+- 发布产物可由下游用固定版本或摘要引用。运行时通过构建参数 `PIXIVFLOW_REVISION` 提供版本和提交，供部署方核验。
 
 ### 4.3 Config Contract（新增，Phase P2）
 - 目标：PixivFlow 配置顶层增加 `schemaVersion`；loader 在版本不匹配时走 `config-migrate`（**增补式**：保留未知键、回写 `config_history`、绝不破坏性删除）。

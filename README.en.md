@@ -316,7 +316,6 @@ Still stuck? Open an [issue](https://github.com/redtidev1918/PixivFlow/issues) w
 ## Related projects
 
 - [TelePost](https://github.com/redtidev1918/TelePost) — Telegram submission, review and publishing
-- [pixivflow-telepost-deploy](https://github.com/redtidev1918/pixivflow-telepost-deploy) — deployment bundle that wires the two together
 - [pixivflow-webui](https://github.com/redtidev1918/pixivflow-webui) — browser interface frontend
 - [pixivflow-desktop](https://github.com/redtidev1918/pixivflow-desktop) — desktop client
 

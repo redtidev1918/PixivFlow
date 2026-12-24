@@ -11,14 +11,7 @@
 运行脚本保留固定来源与校验和，并通过语法检查。私有备份和本机应用检查点不推送。
 历史清理后的旧克隆不得直接推送；先从清理后的远端重新克隆或迁移补丁。
 
-以下文档是跨仓库权威来源，但不要求每次任务全部读取。普通开发仅加载适用约束；涉及跨仓库接口、生产状态或部署变更时，按根目录 AGENTS.md 的默认读取规则读取对应文档：
-
-* `pixivflow-telepost-deploy/AGENTS.md`（PixivFlow Ecosystem Agent Operating Contract）
-* `pixivflow-telepost-deploy/docs/architecture/ecosystem-platform.md`（长期架构）
-* `pixivflow-telepost-deploy/docs/operations/current-state.md`（当前生产状态）
-* `pixivflow-telepost-deploy/CONTRACT.md`（PixivFlow ↔ TelePost 跨仓库契约）
-
-本文件只保留本仓边界与特殊约束；与上面权威冲突时以上面为准，并顺手修正。
+本仓可独立开发、测试和使用。公共接口以本仓 API 文档和随仓提供的 `protocol/v1/` 为准。部署环境的运行状态和凭据由其维护者管理，不是本仓开发的前置条件。
 
 一次性/阶段文档不进仓库；确需保留的证据放 `docs/archive/` 并带 docsite 生命周期块
 （`docsite.py lifecyclecheck` 校验）。
@@ -229,7 +222,6 @@ speculative infrastructure.
 ## Release / Deploy 链一致性（§release-chain）
 
 - 生产部署 pin = **release 提交**（scheduler 容器用 40 位 commit，不用 tag /
-  branch）；回到 `pixivflow-telepost-deploy` 改 pin → deploy → 用运行日志里的
-  `PIXIVFLOW_REVISION=2.34.0+<sha>` 复核代码=Release=Deploy=Runtime。
+  branch）。若有下游部署需要验收，由部署维护者更新 pin 并从运行日志验证版本与提交。
 - 每一个 WebUI / Scheduler 行为改动都要走 测试 → PR → merge → release → npm 发布 →
   Deploy pin → runtime 验证，再宣称完成。

@@ -4,7 +4,7 @@
 
 Language: [中文](../DOCKER.md) · English
 
-Use Docker Compose V2 to run PixivFlow on a server or NAS. The image is built from this repository; there is no official registry image to pull. For a native installation, see [Quick start](QUICKSTART.md). For the TelePost production topology, use the [deployment suite](https://github.com/redtidev1918/pixivflow-telepost-deploy).
+Use Docker Compose V2 to run PixivFlow on a server or NAS. The image is built from this repository; there is no official registry image to pull. For a native installation, see [Quick start](QUICKSTART.md).
 
 ## Services and persistent files
 

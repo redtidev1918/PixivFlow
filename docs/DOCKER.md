@@ -4,7 +4,7 @@
 
 在服务器或 NAS 上运行 PixivFlow，可以用 Docker Compose 管理进程、配置和数据目录。本文命令使用 Compose V2（`docker compose`）。电脑上的 npm 安装见 [快速开始](QUICKSTART.md)。
 
-第一次部署按 [部署步骤](#部署步骤) 操作，已有服务需要维护时看 [升级与回滚](#升级与回滚) 或 [故障排查](#故障排查)。与 TelePost 组合部署见 [部署套件](https://github.com/redtidev1918/pixivflow-telepost-deploy)。
+第一次部署按 [部署步骤](#部署步骤) 操作，已有服务需要维护时看 [升级与回滚](#升级与回滚) 或 [故障排查](#故障排查)。
 
 ## 适用场景
 

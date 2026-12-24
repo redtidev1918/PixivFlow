@@ -346,7 +346,7 @@ PixivFlow 常跑在容器里，而网关往往在宿主机或另一个服务上�
 | Docker Compose，网关在宿主机 | `http://host.docker.internal:<port>/...`（compose 已加 `extra_hosts: host.docker.internal:host-gateway`，Linux 同样可用）；Linux 也可用 `http://172.17.0.1:<port>/...` |
 | Docker Compose，网关是同一网络里的另一个服务 | 用服务名，如 `http://gateway:8080/...` |
 | 网关只监听 `127.0.0.1` | **容器不可达** —— 让它监听 `0.0.0.0` 或对应网桥地址 |
-| Fly.io | 同机进程用 `http://127.0.0.1:<port>`；网关是**另一个 Fly app** 时用 `http://<app>.internal:<port>`（同组织的 6PN 内网）。本仓库不带 `fly.toml`，部署拓扑以 `pixivflow-telepost-deploy` 的 deployment manifest 为准 |
+| Fly.io | 同机进程用 `http://127.0.0.1:<port>`；网关是**另一个 Fly app** 时用 `http://<app>.internal:<port>`（同组织的 6PN 内网）。本仓库不带 `fly.toml`，请按你的部署环境设置服务地址 |
 
 另见 [DOCKER.md](DOCKER.md) 的代理与网络约定（同文件里 `HTTP_PROXY`/`ALL_PROXY` 的规则同样适用于投递请求）。
 

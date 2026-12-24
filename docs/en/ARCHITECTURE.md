@@ -4,7 +4,7 @@
 
 Language: [中文](../ARCHITECTURE.md) · English
 
-This guide helps contributors locate code, follow data and extend the system. Day-to-day commands are in [Usage](USAGE.md); HTTP and Socket.IO contracts are in [API](API.md). Cross-repository boundaries and contracts are owned by the [deploy repository](https://github.com/redtidev1918/pixivflow-telepost-deploy).
+This guide helps contributors locate code, follow data and extend the system. Day-to-day commands are in [Usage](USAGE.md); HTTP and Socket.IO contracts are in [API](API.md). The public protocol schema is vendored in this repository.
 
 ## Responsibilities and code map
 
